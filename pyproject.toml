@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.31,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cyberdeck-module-system-status"
+version = "0.1.0"
+description = "Reference system diagnostics module for Cyberdeck"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Jesse Anderson" }]
+dependencies = ["cyberdeck-tui>=0.2,<0.3"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.urls]
+Repository = "https://github.com/jessecanderson/cyberdeck-module-system-status"
+Issues = "https://github.com/jessecanderson/cyberdeck-module-system-status/issues"
+
+[project.entry-points."cyberdeck.modules"]
+system-status = "cyberdeck_module_system_status:create_module"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.4,<2",
+  "pytest>=9.1,<10",
+  "ruff>=0.16,<1",
+  "twine>=6.2,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cyberdeck_module_system_status"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

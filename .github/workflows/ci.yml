@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jessecanderson/cyberdeck
+          ref: agent/external-module-platform
+          path: cyberdeck-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install ./cyberdeck-core
+      - run: python -m pip install --no-deps -e .
+      - run: python -m pip install "pytest>=9.1,<10" "ruff>=0.16,<1" "build>=1.4,<2" "twine>=6.2,<7"
+      - run: ruff check .
+      - run: pytest -q
+      - run: python -m build
+      - run: python -m twine check dist/*
