@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jessecanderson/cyberdeck
-          ref: agent/external-module-platform
+          ref: main
           path: cyberdeck-core
       - uses: actions/setup-python@v5
         with:
