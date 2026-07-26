@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cyberdeck-module-system-status"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reference system diagnostics module for Cyberdeck"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{ name = "Jesse Anderson" }]
-dependencies = ["cyberdeck-tui>=0.2,<0.3"]
+dependencies = ["cyberdeck-tui>=0.2,<0.4"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",

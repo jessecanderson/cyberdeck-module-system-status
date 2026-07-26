@@ -19,6 +19,8 @@ def test_reference_module_manifest_and_diagnostics() -> None:
     view = module.build()
     assert module.manifest.id == "system-status"
     assert module.manifest.api_version == CYBERDECK_MODULE_API
+    assert module.manifest.version == "0.1.1"
+    assert module.manifest.requires_cyberdeck == ">=0.2,<0.4"
     assert "DATA.......... data/system-status" in str(view.content)
     module.commands()[0].handler([])
     assert notices[0][0] == "Diagnostics refreshed"

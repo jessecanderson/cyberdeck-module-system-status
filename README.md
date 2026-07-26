@@ -9,7 +9,7 @@ module before installing it.
 
 ## Install
 
-Cyberdeck 0.2 or newer is required. Install directly from GitHub:
+Cyberdeck 0.2 or 0.3 is required. Install directly from GitHub:
 
 ```bash
 cyberdeck module install git+https://github.com/jessecanderson/cyberdeck-module-system-status.git
